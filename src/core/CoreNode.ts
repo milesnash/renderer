@@ -22,6 +22,7 @@ import {
   getNewId,
   isProductionEnvironment,
   mergeColorAlphaPremultiplied,
+  resetId,
 } from '../utils.js';
 import type { TextureOptions } from './CoreTextureManager.js';
 import type { CoreRenderer } from './renderers/CoreRenderer.js';
@@ -1744,6 +1745,11 @@ export class CoreNode extends EventEmitter {
     }
 
     this.removeAllListeners();
+
+    if (this._id === 1) {
+      console.warn('Root node destroyed. Resetting node ID generator...');
+      resetId();
+    }
   }
 
   renderQuads(renderer: CoreRenderer): void {

@@ -27,6 +27,11 @@ export const startLoop = (stage: Stage) => {
   let lastFrameTime = 0;
 
   const runLoop = (currentTime: number = 0) => {
+    if (stage.root.destroyed) {
+      // Further rendering is not possible if the stage root has been destroyed
+      return;
+    }
+
     const targetFrameTime = stage.targetFrameTime;
 
     // Check if we should throttle this frame

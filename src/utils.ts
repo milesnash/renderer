@@ -246,3 +246,7 @@ let nextId = 1;
 export function getNewId(): number {
   return nextId++;
 }
+
+export function resetId(): void {
+  nextId = 1;
+}
